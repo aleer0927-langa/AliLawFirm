@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Law Associates – Premier Legal Services | Hyderabad, Sindh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8B6914;
+    --navy: #0A0E1A;
+    --navy-mid: #111827;
+    --navy-light: #1C2540;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --red-accent: #8B1A1A;
+    --text-muted: #9CA3B0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── CURSOR ─── */
+  * { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.35s ease, border-color 0.2s;
+    opacity: 0.6;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4; pointer-events: none;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,14,26,0.98), rgba(10,14,26,0));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,14,26,0.98);
+    border-bottom-color: rgba(201,168,76,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .nav-logo .scales {
+    font-size: 2rem; color: var(--gold);
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--white); letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .nav-logo-text span { color: var(--gold); display: block; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(139,26,26,0.08) 0%, transparent 50%),
+      linear-gradient(135deg, #0A0E1A 0%, #111827 50%, #0A0E1A 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-ornament {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: rotate-slow 40s linear infinite;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  .hero-ornament::after {
+    content: '⚖';
+    font-size: 8rem; color: rgba(201,168,76,0.08);
+  }
+  @keyframes rotate-slow { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.06);
+    border-radius: 2px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 1rem;
+    animation: fadeInUp 0.8s 0.15s ease both;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-title .law { display: block; font-size: 0.55em; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+
+  .hero-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 1.5rem 0;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+
+  .hero-tagline {
+    font-size: 1.25rem; font-weight: 300; line-height: 1.7;
+    color: rgba(245,240,232,0.75); margin-bottom: 2.5rem;
+    animation: fadeInUp 0.8s 0.45s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.6s ease both;
+  }
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border: none; position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .btn-secondary {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid rgba(245,240,232,0.3);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    animation: fadeInUp 0.8s 0.75s ease both;
+  }
+  .stat { }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.25rem;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 0.75rem 0;
+    overflow: hidden; white-space: nowrap;
+    position: relative; z-index: 1;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--navy);
+  }
+  .marquee-inner span { margin: 0 2rem; }
+  .marquee-inner .dot { color: var(--navy); opacity: 0.4; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center; margin-bottom: 4rem;
+  }
+  .section-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    display: block; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--white); line-height: 1.2;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: 7rem 4rem;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; color: rgba(201,168,76,0.15);
+    position: relative; overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute; top: -1px; left: 2rem; right: 2rem; height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .about-img-frame::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 2rem; right: 2rem; height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .about-badge-float {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 1.5rem;
+    text-align: center;
+    width: 120px; height: 120px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .about-badge-float strong { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .about-badge-float span { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .about-text p {
+    font-size: 1.1rem; line-height: 1.9;
+    color: rgba(245,240,232,0.8); margin-bottom: 1.5rem;
+  }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .about-feature:hover { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.06); }
+  .about-feature .icon { font-size: 1.5rem; flex-shrink: 0; }
+  .about-feature h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--gold); margin-bottom: 0.25rem;
+  }
+  .about-feature p { font-size: 0.85rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+  /* ─── PRACTICE AREAS ─── */
+  #practice {
+    padding: 7rem 4rem;
+    background: var(--navy-mid);
+  }
+  .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .practice-card {
+    background: var(--navy-light);
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(201,168,76,0.08);
+    position: relative; overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: default;
+  }
+  .practice-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .practice-card:hover { background: rgba(28,37,64,0.9); transform: translateY(-4px); }
+  .practice-card:hover::before { transform: scaleX(1); }
+  .practice-card:hover .pc-icon { color: var(--gold); transform: scale(1.1); }
+
+  .pc-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(201,168,76,0.1); position: absolute;
+    top: 1rem; right: 1.5rem; line-height: 1;
+  }
+  .pc-icon { font-size: 2.2rem; margin-bottom: 1rem; transition: all 0.3s; color: rgba(201,168,76,0.7); }
+  .pc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .pc-desc { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* ─── REVIEWS ─── */
+  #reviews {
+    padding: 7rem 4rem;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    overflow: hidden;
+  }
+  .reviews-carousel { max-width: 1200px; margin: 0 auto; position: relative; overflow: hidden; }
+  .reviews-track { display: flex; gap: 1.5rem; overflow: visible; width: max-content; }
+  .review-card {
+    width: 340px;
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 2.5rem;
+    position: relative; flex-shrink: 0;
+    transition: border-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .review-quote { font-size: 4rem; color: var(--gold); line-height: 0.5; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif; }
+  .review-text {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(245,240,232,0.8); margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .review-stars { color: var(--gold); margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .review-author { display: flex; align-items: center; gap: 1rem; }
+  .review-avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; color: var(--navy); font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .review-name { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--white); font-size: 1rem; }
+  .review-role { font-size: 0.8rem; color: var(--gold); }
+
+  .reviews-nav { display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem; }
+  .rev-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: transparent; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .rev-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 7rem 4rem;
+    background: var(--navy-light);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; max-width: 1200px; margin: 0 auto; }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .contact-info p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2.5rem; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .ci-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .ci-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); display: block; margin-bottom: 0.25rem;
+  }
+  .ci-value {
+    font-size: 1rem; color: var(--white); font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .ci-value:hover { color: var(--gold); }
+
+  /* ─── SOCIAL CONTACT SHORTCUTS ─── */
+  .social-connect {
+    margin-top: 2.5rem;
+  }
+  .social-connect h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .social-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .social-btn {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: var(--cream); text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    transition: all 0.3s; border-radius: 2px;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); transform: translateY(-2px); }
+  .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .social-btn.whatsapp:hover { border-color: #25D366; color: #25D366; background: rgba(37,211,102,0.06); }
+  .social-btn.facebook:hover { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.06); }
+  .social-btn.instagram:hover { border-color: #E1306C; color: #E1306C; background: rgba(225,48,108,0.06); }
+  .social-btn.linkedin:hover { border-color: #0A66C2; color: #0A66C2; background: rgba(10,102,194,0.06); }
+  .social-btn.twitter:hover { border-color: #1DA1F2; color: #1DA1F2; background: rgba(29,161,242,0.06); }
+
+  /* ─── CONTACT FORM ─── */
+  .contact-form { }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--white); margin-bottom: 2rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+  .form-group label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 0.9rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.04);
+  }
+  .form-group select option { background: var(--navy-mid); color: var(--cream); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 1.1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    border: none; color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .form-submit:active { transform: translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060810;
+    padding: 4rem 4rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    position: relative; z-index: 1;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .footer-brand .tagline { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); }
+  .footer-col h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.9rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .footer-bottom .gold { color: var(--gold); }
+
+  /* ─── FLOATING CALL BUTTON ─── */
+  .float-call {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.9rem 1.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+    animation: float-bob 3s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-call:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(201,168,76,0.6); }
+  .float-call::before { content: '📞'; }
+  @keyframes float-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+  /* ─── SUCCESS MESSAGE ─── */
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+    color: var(--gold); font-size: 1.1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.06);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-ornament { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .practice-grid { grid-template-columns: 1fr 1fr; }
+    .review-card { min-width: calc(85%); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    section[id] { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .float-call span { display: none; }
+    .float-call { padding: 1rem; font-size: 1.3rem; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="scales">⚖️</span>
+    <div class="nav-logo-text">
+      <span>Advocates & Legal Consultants</span>
+      Ali Law Associates
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#reviews">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+923063594835" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Trusted Legal Excellence Since 2005</div>
+    <h1 class="hero-title">
+      <span class="law">Ali Law Associates</span>
+      Justice <em>Delivered</em> with Authority
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      Premier advocates and legal consultants serving Hyderabad, Sindh & across Pakistan. 
+      We defend your rights with precision, integrity, and unwavering commitment.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Free Consultation</a>
+      <a href="#practice" class="btn-secondary">Our Practice Areas</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">18+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">1,200+</div>
+        <div class="stat-label">Cases Resolved</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">97%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Civil Litigation</span><span class="dot">◆</span>
+    <span>Criminal Defence</span><span class="dot">◆</span>
+    <span>Corporate Law</span><span class="dot">◆</span>
+    <span>Family Law</span><span class="dot">◆</span>
+    <span>Property Disputes</span><span class="dot">◆</span>
+    <span>Labour Law</span><span class="dot">◆</span>
+    <span>Constitutional Matters</span><span class="dot">◆</span>
+    <span>Contract Drafting</span><span class="dot">◆</span>
+    <!-- duplicate for seamless loop -->
+    <span>Civil Litigation</span><span class="dot">◆</span>
+    <span>Criminal Defence</span><span class="dot">◆</span>
+    <span>Corporate Law</span><span class="dot">◆</span>
+    <span>Family Law</span><span class="dot">◆</span>
+    <span>Property Disputes</span><span class="dot">◆</span>
+    <span>Labour Law</span><span class="dot">◆</span>
+    <span>Constitutional Matters</span><span class="dot">◆</span>
+    <span>Contract Drafting</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-frame">⚖</div>
+      <div class="about-badge-float">
+        <strong>18+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+        <span class="section-eyebrow">Who We Are</span>
+        <h2 class="section-title">Hyderabad's Most <em>Trusted</em> Legal Firm</h2>
+      </div>
+      <p>
+        Ali Law Associates is a full-service law firm based in Hyderabad, Sindh, Pakistan. Founded with a commitment to delivering justice and protecting the legal rights of every client, our team of experienced advocates and legal consultants handles cases across all major courts including the Sindh High Court and district judiciary.
+      </p>
+      <p>
+        We believe every client deserves personalised attention, transparent advice, and fierce legal representation — whether you are an individual, a family, or a corporation.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <span class="icon">🏛️</span>
+          <div>
+            <h4>Court Expertise</h4>
+            <p>Representing clients in all Sindh courts</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="icon">🔒</span>
+          <div>
+            <h4>Confidential</h4>
+            <p>Complete attorney–client privilege</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="icon">⚡</span>
+          <div>
+            <h4>Fast Response</h4>
+            <p>Same-day consultation available</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="icon">🤝</span>
+          <div>
+            <h4>Client First</h4>
+            <p>Your interests guide every decision</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="padding:7rem 4rem; background: var(--navy);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-eyebrow">Our Advocates</span>
+      <h2 class="section-title">Meet the <em>Legal Team</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:900px; margin:0 auto;">
+
+      <!-- Advocate 1 -->
+      <div style="background:var(--navy-light); border:1px solid rgba(201,168,76,0.15); padding:2.5rem 2rem; text-align:center; position:relative; transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)'; this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.15)'; this.style.transform='translateY(0)'">
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#8B6914,#C9A84C);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);border:3px solid rgba(201,168,76,0.3);">AM</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Senior Advocate</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:1rem;">Ali Murtaza</h3>
+        <p style="font-size:0.95rem;line-height:1.7;color:var(--text-muted);margin-bottom:1.75rem;">Seasoned advocate with extensive expertise in civil litigation, criminal defence, and constitutional matters across Sindh courts.</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="tel:+923063594835" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.7rem 1rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);color:var(--gold);text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.05em;transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.18)'" onmouseout="this.style.background='rgba(201,168,76,0.08)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0306-3594835
+          </a>
+          <a href="https://wa.me/923063594835?text=Hello%20Advocate%20Ali%20Murtaza%2C%20I%20need%20legal%20consultation" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.7rem 1rem;background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.2);color:#25D366;text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;transition:all 0.3s;" onmouseover="this.style.background='rgba(37,211,102,0.14)'" onmouseout="this.style.background='rgba(37,211,102,0.06)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Advocate 2 -->
+      <div style="background:var(--navy-light); border:1px solid rgba(201,168,76,0.15); padding:2.5rem 2rem; text-align:center; position:relative; transition:all 0.3s;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)'; this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.15)'; this.style.transform='translateY(0)'">
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#8B6914,#C9A84C);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);border:3px solid rgba(201,168,76,0.3);">SA</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;">Advocate</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:1rem;">Sadaquat Ali</h3>
+        <p style="font-size:0.95rem;line-height:1.7;color:var(--text-muted);margin-bottom:1.75rem;">Dedicated advocate specialising in family law, property disputes, and corporate legal matters with a client-focused approach.</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="tel:+923013885207" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.7rem 1rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);color:var(--gold);text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.05em;transition:all 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.18)'" onmouseout="this.style.background='rgba(201,168,76,0.08)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0301-3885207
+          </a>
+          <a href="https://wa.me/923013885207?text=Hello%20Advocate%20Sadaquat%20Ali%2C%20I%20need%20legal%20consultation" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.7rem 1rem;background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.2);color:#25D366;text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;transition:all 0.3s;" onmouseover="this.style.background='rgba(37,211,102,0.14)'" onmouseout="this.style.background='rgba(37,211,102,0.06)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="practice">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-eyebrow">What We Do</span>
+      <h2 class="section-title">Areas of <em>Practice</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="pc-number">01</div>
+        <div class="pc-icon">⚖️</div>
+        <h3 class="pc-title">Civil Litigation</h3>
+        <p class="pc-desc">Resolving disputes involving contracts, property, personal injury, and monetary claims with strategic courtroom advocacy.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-number">02</div>
+        <div class="pc-icon">🛡️</div>
+        <h3 class="pc-title">Criminal Defence</h3>
+        <p class="pc-desc">Vigorous representation in criminal matters — from bail applications and FIR challenges to full trial defence.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-number">03</div>
+        <div class="pc-icon">🏢</div>
+        <h3 class="pc-title">Corporate & Business Law</h3>
+        <p class="pc-desc">Company registration, mergers, commercial agreements, regulatory compliance, and corporate dispute resolution.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-number">04</div>
+        <div class="pc-icon">🏠</div>
+        <h3 class="pc-title">Property & Real Estate</h3>
+        <p class="pc-desc">Title verification, land disputes, property transfers, housing society matters, and landlord–tenant issues.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-number">05</div>
+        <div class="pc-icon">👨‍👩‍👧</div>
+        <h3 class="pc-title">Family Law</h3>
+        <p class="pc-desc">Divorce, khula, child custody, guardianship, maintenance, inheritance, and succession planning under Pakistani law.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-number">06</div>
+        <div class="pc-icon">📜</div>
+        <h3 class="pc-title">Constitutional Petitions</h3>
+        <p class="pc-desc">High Court and Supreme Court petitions challenging illegal actions, fundamental rights violations, and writ jurisdiction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-eyebrow">Client Testimonials</span>
+      <h2 class="section-title">Words from Our <em>Clients</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reviews-carousel">
+      <div class="reviews-track" id="reviewsTrack">
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Ali Law Associates handled my property dispute with exceptional skill. They were thorough, professional, and always kept me informed. I won a case I thought was hopeless. Highly recommended.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar">AK</div>
+            <div>
+              <div class="review-name">Ahmed Khurram</div>
+              <div class="review-role">Property Dispute Client – Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">When my business faced a serious legal threat, I called Ali Law Associates. Their corporate law expertise saved my company. They worked tirelessly day and night on our case.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar">SA</div>
+            <div>
+              <div class="review-name">Sana Asghar</div>
+              <div class="review-role">Business Owner – Sindh</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">I was falsely accused and terrified. Ali Law Associates secured my bail within 24 hours and ultimately got the case dismissed. Their criminal defence team is outstanding.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar">ZM</div>
+            <div>
+              <div class="review-name">Zubair Mirza</div>
+              <div class="review-role">Criminal Defence Client</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Navigating my divorce was emotionally draining, but the team at Ali Law Associates guided me with compassion and clear legal advice. They protected my rights at every step.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar">NF</div>
+            <div>
+              <div class="review-name">Nadia Farooq</div>
+              <div class="review-role">Family Law Client – Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Their constitutional petition got my employment reinstated after an unjust termination. Brilliant lawyers, fair fees, and genuinely dedicated to justice. A firm of great reputation.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar">RI</div>
+            <div>
+              <div class="review-name">Rafiq Iqbal</div>
+              <div class="review-role">Constitutional Petition Client</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Advocate Ali Murtaza handled my land dispute case with great dedication. His knowledge of property law is exceptional. Within months, the case was resolved in our favour. I am truly grateful.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a3a6b,#2e5fa3); position:relative; overflow:hidden;">
+              <svg viewBox="0 0 36 36" width="50" height="50" style="position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);" fill="white" opacity="0.9"><circle cx="18" cy="12" r="7"/><path d="M4 30c0-7.7 6.3-14 14-14s14 6.3 14 14"/></svg>
+            </div>
+            <div>
+              <div class="review-name">Muhammad Tariq</div>
+              <div class="review-role">Property Dispute Client – Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">I consulted Advocate Sadaquat Ali for my khula case. He was very professional, compassionate, and made the entire process stress-free. He truly understands family law deeply. Highly recommended to all women.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#7b1fa2,#ce93d8); position:relative; overflow:hidden;">
+              <svg viewBox="0 0 36 36" width="50" height="50" style="position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);" fill="white" opacity="0.9"><circle cx="18" cy="12" r="7"/><path d="M4 30c0-7.7 6.3-14 14-14s14 6.3 14 14"/><path d="M13 11 Q18 7 23 11" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </div>
+            <div>
+              <div class="review-name">Sadia Hussain</div>
+              <div class="review-role">Family Law Client – Sindh</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Excellent legal firm. Advocate Ali Murtaza represented me in a criminal case where I was wrongly implicated. His sharp arguments before the court secured my acquittal. A truly brilliant lawyer.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1b5e20,#43a047); position:relative; overflow:hidden;">
+              <svg viewBox="0 0 36 36" width="50" height="50" style="position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);" fill="white" opacity="0.9"><circle cx="18" cy="12" r="7"/><path d="M4 30c0-7.7 6.3-14 14-14s14 6.3 14 14"/></svg>
+            </div>
+            <div>
+              <div class="review-name">Imran Shaikh</div>
+              <div class="review-role">Criminal Defence Client – Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">I hired Ali Law Associates for my business contract dispute. Advocate Sadaquat Ali drafted an outstanding reply and the case was settled favourably. Their corporate legal expertise is world-class.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#880e4f,#e91e8c); position:relative; overflow:hidden;">
+              <svg viewBox="0 0 36 36" width="50" height="50" style="position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);" fill="white" opacity="0.9"><circle cx="18" cy="12" r="7"/><path d="M4 30c0-7.7 6.3-14 14-14s14 6.3 14 14"/><path d="M13 11 Q18 7 23 11" stroke="white" stroke-width="1.5" fill="none"/></svg>
+            </div>
+            <div>
+              <div class="review-name">Rabia Memon</div>
+              <div class="review-role">Corporate Law Client – Sindh</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="reviews-nav">
+        <button class="rev-btn" id="revPrev">&#8592;</button>
+        <button class="rev-btn" id="revNext">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-eyebrow">Get In Touch</span>
+      <h2 class="section-title">Reach <em>Our Team</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Office Information</h3>
+        <p>We are available Monday–Saturday for consultations. Walk in or call to schedule your meeting with our legal team.</p>
+
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <span class="ci-label">Address</span>
+            <a class="ci-value" href="https://maps.google.com?q=District+Court+Hyderabad+Sindh+Pakistan" target="_blank">
+              District Court, Hyderabad,<br>Sindh – Pakistan
+            </a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">⚖️</div>
+          <div>
+            <span class="ci-label">Advocate Ali Murtaza</span>
+            <a class="ci-value" href="tel:+923063594835">0306-3594835</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">⚖️</div>
+          <div>
+            <span class="ci-label">Advocate Sadaquat Ali</span>
+            <a class="ci-value" href="tel:+923013885207">0301-3885207</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <span class="ci-label">Email</span>
+            <a class="ci-value" href="mailto:aleer0927@gmail.com">aleer0927@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <span class="ci-label">Office Hours</span>
+            <span class="ci-value">Mon – Sat: 9:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+
+        <!-- SOCIAL SHORTCUTS -->
+        <div class="social-connect">
+          <h4>Connect With Us Instantly</h4>
+          <div class="social-buttons">
+            <a href="https://wa.me/923063594835?text=Hello%20Advocate%20Ali%20Murtaza%2C%20I%20need%20legal%20consultation" target="_blank" class="social-btn whatsapp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+              Adv. Ali Murtaza
+            </a>
+            <a href="https://wa.me/923013885207?text=Hello%20Advocate%20Sadaquat%20Ali%2C%20I%20need%20legal%20consultation" target="_blank" class="social-btn whatsapp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+              Adv. Sadaquat Ali
+            </a>
+            <a href="tel:+923063594835" class="social-btn">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Call Ali Murtaza
+            </a>
+            <a href="tel:+923013885207" class="social-btn">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Call Sadaquat Ali
+            </a>
+            <a href="mailto:aleer0927@gmail.com" class="social-btn">
+              <svg viewBox="0 0 24 24"><path d="M0 3v18h24V3H0zm21.518 2L12 13.713 2.482 5h19.036zM2 19V7.183l10 8.104 10-8.104V19H2z"/></svg>
+              Email Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <div id="contactFormArea">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fname" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+92 300 0000000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Legal Matter</label>
+            <select id="fmatter">
+              <option value="" disabled selected>Select area of law...</option>
+              <option>Civil Litigation</option>
+              <option>Criminal Defence</option>
+              <option>Corporate & Business Law</option>
+              <option>Property & Real Estate</option>
+              <option>Family Law</option>
+              <option>Constitutional Petition</option>
+              <option>Labour Law</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="fmessage" placeholder="Briefly describe your legal issue..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message &rarr;</button>
+          <div class="success-msg" id="successMsg">
+            ✦ Thank you! Our team will contact you within 24 hours. ✦
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>⚖ Ali Law Associates</h3>
+      <div class="tagline">Advocates & Legal Consultants</div>
+      <p>Delivering justice with integrity for over 18 years. Serving clients across Hyderabad, Sindh, and all major courts in Pakistan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Practice Areas</h4>
+      <ul>
+        <li><a href="#practice">Civil Litigation</a></li>
+        <li><a href="#practice">Criminal Defence</a></li>
+        <li><a href="#practice">Corporate Law</a></li>
+        <li><a href="#practice">Family Law</a></li>
+        <li><a href="#practice">Property Disputes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:+922233000000">Call Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">District Court, Hyderabad</a></li>
+        <li><a href="#">Sindh, Pakistan</a></li>
+        <li><a href="tel:+923063594835">0306-3594835 (Ali Murtaza)</a></li>
+        <li><a href="tel:+923013885207">0301-3885207 (Sadaquat Ali)</a></li>
+        <li><a href="mailto:aleer0927@gmail.com">aleer0927@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span class="gold">Ali Law Associates</span>. All rights reserved.</span>
+    <span>Hyderabad, Sindh, Pakistan</span>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:+923063594835" class="float-call"><span>Call Ali Murtaza</span></a>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reviews carousel
+  let rev = 0;
+  const track = document.getElementById('reviewsTrack');
+  const cards = track.querySelectorAll('.review-card');
+  const total = cards.length;
+  const CARD_W = 340 + 24; // width + gap
+
+  function getVisible() { return window.innerWidth < 768 ? 1 : 3; }
+
+  function updateCarousel() {
+    const maxRev = Math.max(0, total - getVisible());
+    if (rev > maxRev) rev = maxRev;
+    track.style.transform = `translateX(-${rev * CARD_W}px)`;
+    track.style.transition = 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94)';
+  }
+
+  document.getElementById('revNext').addEventListener('click', () => {
+    const maxRev = Math.max(0, total - getVisible());
+    rev = rev >= maxRev ? 0 : rev + 1;
+    updateCarousel();
+  });
+  document.getElementById('revPrev').addEventListener('click', () => {
+    const maxRev = Math.max(0, total - getVisible());
+    rev = rev <= 0 ? maxRev : rev - 1;
+    updateCarousel();
+  });
+
+  setInterval(() => {
+    const maxRev = Math.max(0, total - getVisible());
+    rev = rev >= maxRev ? 0 : rev + 1;
+    updateCarousel();
+  }, 4500);
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(() => document.getElementById('successMsg').style.display = 'none', 5000);
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fmessage').value = '';
+  }
+
+  // Intersection observer for fade-in sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.practice-card, .review-card, .about-feature').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
